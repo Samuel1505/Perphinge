@@ -25,6 +25,7 @@ contract OpenPosition is Script {
         address weth = vm.envAddress("WETH");
 
         PerpHingeHook hook = PerpHingeHook(hookAddr);
+        address trader = vm.addr(deployerPrivateKey); // positions are keyed by the broadcasting account
 
         // Build pool key (tokens sorted by address)
         Currency currency0;
@@ -60,7 +61,7 @@ contract OpenPosition is Script {
         vm.stopBroadcast();
 
         // 3. Read position details (view calls, no broadcast needed)
-        IPerpHinge.Position memory pos = hook.positions(PoolId.unwrap(poolId), msg.sender);
+        IPerpHinge.Position memory pos = hook.positions(PoolId.unwrap(poolId), trader);
         console.log("--- Position Details ---");
         console.log("  Entry price (WAD):", pos.entryPrice);
         console.log("  Size (WAD):", pos.size);
@@ -68,7 +69,7 @@ contract OpenPosition is Script {
         console.log("  Is open:", pos.isOpen);
 
         // 4. Get current PnL
-        (int256 pnl, uint256 currentPrice) = hook.getPositionPnL(key, msg.sender);
+        (int256 pnl, uint256 currentPrice) = hook.getPositionPnL(key, trader);
         console.log("--- Current PnL ---");
         console.log("  Current price (WAD):", currentPrice);
         console.log("  PnL (WAD):");
