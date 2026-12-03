@@ -41,12 +41,14 @@ open `mint`).
 | Demo USDC (`dUSDC`) | Unichain Sepolia | `0x5b4f43206E96BA173B95600264a2d9dcEb19Dfe0` | [Uniscan](https://sepolia.uniscan.xyz/address/0x5b4f43206E96BA173B95600264a2d9dcEb19Dfe0) |
 | PerpHingeHook | Unichain Sepolia | `0x90297Ab3E82f2C17CA9d2bF9031338d19ca910C0` | [Uniscan](https://sepolia.uniscan.xyz/address/0x90297Ab3E82f2C17CA9d2bF9031338d19ca910C0) |
 | PerpHingeCallback | Unichain Sepolia | `0xbc8667cFaf421069319A71EEfCAf4f353BA244ae` | [Uniscan](https://sepolia.uniscan.xyz/address/0xbc8667cFaf421069319A71EEfCAf4f353BA244ae) |
-| PerpHingeReactive (RSC) | Lasna | `0x62e325C4aaB5f3808DCAaFb71d932f4E97455368` | [Sourcify (full match)](https://sourcify.dev/server/v2/contract/5318007/0x62e325C4aaB5f3808DCAaFb71d932f4E97455368) |
+| PerpHingeReactive (RSC) | Lasna | `0x62e325C4aaB5f3808DCAaFb71d932f4E97455368` | [Sourcify (full match)](https://sourcify.dev/server/v2/contract/5318007/0x62e325C4aaB5f3808DCAaFb71d932f4E97455368), [Reactscan page](https://lasna.reactscan.net/address/0x62e325C4aaB5f3808DCAaFb71d932f4E97455368) |
 
 Verification (checked Dec 3, 2026): all five contracts have a **full (creation + runtime) match on Sourcify**,
 compiled with solc 0.8.37, optimizer 800 runs, `cancun`. The four Unichain Sepolia contracts are also verified
-on Uniscan; Blockscout showed 2 of the 4 at last check (the others were still propagating). The Lasna RSC is
-verified on Sourcify only; I did not confirm a Lasna explorer. Re-run with `script/verify.sh`.
+on Uniscan, and 3 of 4 were confirmed on Blockscout (the callback could not be checked: rate-limited). The Lasna
+RSC is verified on Sourcify, which is the route Reactive's docs describe for Lasna; Reactscan is meant to read
+that result, but I could not confirm from the command line that the Reactscan page displays it. Re-run with
+`script/verify.sh`.
 
 Earlier deployments were abandoned and are not used: a hook/RSC/callback set bound to the real Pyth address, and
 an RSC/callback pair with a 1,000,000 callback gas limit (its trails are kept in `evidence/trails.csv` and
