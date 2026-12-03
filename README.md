@@ -50,6 +50,11 @@ RSC is verified on Sourcify, which is the route Reactive's docs describe for Las
 that result, but I could not confirm from the command line that the Reactscan page displays it. Re-run with
 `script/verify.sh`.
 
+**Source vs deployed.** The git tag `deployed-v1` is the exact source that was deployed and verified. Later commits
+only add `forge fmt` formatting, NatSpec comments and a script fix. I compared compiled runtime bytecode before and
+after: the hook, callback and demo feed are byte-identical, and the RSC differs only in its metadata hash (comments
+changed). The explorers therefore show the `deployed-v1` source for the RSC, which has no NatSpec.
+
 Earlier deployments were abandoned and are not used: a hook/RSC/callback set bound to the real Pyth address, and
 an RSC/callback pair with a 1,000,000 callback gas limit (its trails are kept in `evidence/trails.csv` and
 `evidence/trail_probe.csv`). The current RSC uses `CALLBACK_GAS_LIMIT = 300_000`; the callback itself used ~120k gas.
