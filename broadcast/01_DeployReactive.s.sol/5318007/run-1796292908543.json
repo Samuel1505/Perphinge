@@ -1,0 +1,84 @@
+{
+  "transactions": [
+    {
+      "hash": "0xbb247a094f129c2ad80d84bbc571f18af3e3aba9442a9bf14f2925c3e28b89df",
+      "transactionType": "CALL",
+      "contractName": null,
+      "contractAddress": "0x42957b36f5623912ded1a0a16bba3dad22e571c9",
+      "function": "setCallbackAddress(address)",
+      "functionAbi": "function setCallbackAddress(address callbackAddress_)",
+      "arguments": [
+        "0x1C2784C3909Ca354cE289Cf5F37aAEe4096b7DaE"
+      ],
+      "transaction": {
+        "from": "0x89a68d0731f9bc419d606f1f31ead04c3fbdfdd6",
+        "to": "0x42957b36f5623912ded1a0a16bba3dad22e571c9",
+        "gas": "0x139e1",
+        "value": "0x0",
+        "input": "0x378818100000000000000000000000001c2784c3909ca354ce289cf5f37aaee4096b7dae",
+        "nonce": "0x5",
+        "chainId": "0x512577"
+      },
+      "additionalContracts": [],
+      "isFixedGasLimit": false
+    }
+  ],
+  "receipts": [
+    {
+      "type": "0x2",
+      "status": "0x1",
+      "cumulativeGasUsed": "0x0",
+      "logs": [
+        {
+          "address": "0x8888888888888888888888888888888888888888",
+          "topics": [
+            "0xe9b38458922e1af481b2244c7c2bb32e465e90c352946042d2a09472fad6c246",
+            "0x00000000000000000000000042957b36f5623912ded1a0a16bba3dad22e571c9",
+            "0x0000000000000000000000000000000000000000000000000000000000000515",
+            "0x0000000000000000000000001c2784c3909ca354ce289cf5f37aaee4096b7dae"
+          ],
+          "data": "0xd6ac486d0c95d12c080affcd5c11fac973b1fba8fd8b378386e89ae557679f43a65f96fc951c35ead38878e0f0b7a3c744a6f5ccc1476b313353ce31712313ada65f96fc951c35ead38878e0f0b7a3c744a6f5ccc1476b313353ce31712313ada65f96fc951c35ead38878e0f0b7a3c744a6f5ccc1476b313353ce31712313ad",
+          "blockHash": "0x9ac09d04f9ab155b43343fd4b3169ea08059d2620a59b289f411acaafd20f859",
+          "blockNumber": "0x963fa0",
+          "blockTimestamp": "0x6b11412d",
+          "transactionHash": "0xbb247a094f129c2ad80d84bbc571f18af3e3aba9442a9bf14f2925c3e28b89df",
+          "transactionIndex": "0x2",
+          "logIndex": "0x2",
+          "removed": false
+        },
+        {
+          "address": "0x42957b36f5623912ded1a0a16bba3dad22e571c9",
+          "topics": [
+            "0xd82568707fbdb2c2b7d2d0ca139797ec2eda55cfa88c1a63e80f149e8b79be86",
+            "0x0000000000000000000000001c2784c3909ca354ce289cf5f37aaee4096b7dae"
+          ],
+          "data": "0x",
+          "blockHash": "0x9ac09d04f9ab155b43343fd4b3169ea08059d2620a59b289f411acaafd20f859",
+          "blockNumber": "0x963fa0",
+          "blockTimestamp": "0x6b11412d",
+          "transactionHash": "0xbb247a094f129c2ad80d84bbc571f18af3e3aba9442a9bf14f2925c3e28b89df",
+          "transactionIndex": "0x2",
+          "logIndex": "0x3",
+          "removed": false
+        }
+      ],
+      "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "transactionHash": "0xbb247a094f129c2ad80d84bbc571f18af3e3aba9442a9bf14f2925c3e28b89df",
+      "transactionIndex": "0x2",
+      "blockHash": "0x9ac09d04f9ab155b43343fd4b3169ea08059d2620a59b289f411acaafd20f859",
+      "blockNumber": "0x963fa0",
+      "gasUsed": "0xe33f",
+      "effectiveGasPrice": "0x174876e801",
+      "from": "0x89a68d0731f9bc419d606f1f31ead04c3fbdfdd6",
+      "to": "0x42957b36f5623912ded1a0a16bba3dad22e571c9",
+      "contractAddress": null
+    }
+  ],
+  "libraries": [],
+  "pending": [],
+  "returns": {},
+  "timestamp": 1796292911246,
+  "chain": 5318007,
+  "commit": null,
+  "recovery_generation": "0xaff4a4fe2f538ece9e79fb878eb2ce6ee6b319b9ddcaabb555d93e0776146d92"
+}
