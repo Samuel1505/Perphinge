@@ -37,10 +37,10 @@ open `mint`).
 
 | Contract | Chain | Address | Source verified |
 |---|---|---|---|
-| DemoPriceFeed (demo only) | Unichain Sepolia | `0xeA66990d8833Ed8556803b91Ebf8A0E857D19131` | [Sourcify (full match)](https://sourcify.dev/server/v2/contract/1301/0xeA66990d8833Ed8556803b91Ebf8A0E857D19131), [Uniscan](https://sepolia.uniscan.xyz/address/0xeA66990d8833Ed8556803b91Ebf8A0E857D19131) |
-| Demo USDC (`dUSDC`) | Unichain Sepolia | `0x5b4f43206E96BA173B95600264a2d9dcEb19Dfe0` | [Sourcify (full match)](https://sourcify.dev/server/v2/contract/1301/0x5b4f43206E96BA173B95600264a2d9dcEb19Dfe0), [Uniscan](https://sepolia.uniscan.xyz/address/0x5b4f43206E96BA173B95600264a2d9dcEb19Dfe0) |
-| PerpHingeHook | Unichain Sepolia | `0x90297Ab3E82f2C17CA9d2bF9031338d19ca910C0` | [Sourcify (full match)](https://sourcify.dev/server/v2/contract/1301/0x90297Ab3E82f2C17CA9d2bF9031338d19ca910C0), [Uniscan](https://sepolia.uniscan.xyz/address/0x90297Ab3E82f2C17CA9d2bF9031338d19ca910C0) |
-| PerpHingeCallback | Unichain Sepolia | `0xbc8667cFaf421069319A71EEfCAf4f353BA244ae` | [Sourcify (full match)](https://sourcify.dev/server/v2/contract/1301/0xbc8667cFaf421069319A71EEfCAf4f353BA244ae), [Uniscan](https://sepolia.uniscan.xyz/address/0xbc8667cFaf421069319A71EEfCAf4f353BA244ae) |
+| DemoPriceFeed (demo only) | Unichain Sepolia | `0xeA66990d8833Ed8556803b91Ebf8A0E857D19131` | [Uniscan](https://sepolia.uniscan.xyz/address/0xeA66990d8833Ed8556803b91Ebf8A0E857D19131) |
+| Demo USDC (`dUSDC`) | Unichain Sepolia | `0x5b4f43206E96BA173B95600264a2d9dcEb19Dfe0` | [Uniscan](https://sepolia.uniscan.xyz/address/0x5b4f43206E96BA173B95600264a2d9dcEb19Dfe0) |
+| PerpHingeHook | Unichain Sepolia | `0x90297Ab3E82f2C17CA9d2bF9031338d19ca910C0` | [Uniscan](https://sepolia.uniscan.xyz/address/0x90297Ab3E82f2C17CA9d2bF9031338d19ca910C0) |
+| PerpHingeCallback | Unichain Sepolia | `0xbc8667cFaf421069319A71EEfCAf4f353BA244ae` | [Uniscan](https://sepolia.uniscan.xyz/address/0xbc8667cFaf421069319A71EEfCAf4f353BA244ae) |
 | PerpHingeReactive (RSC) | Lasna | `0x62e325C4aaB5f3808DCAaFb71d932f4E97455368` | [Sourcify (full match)](https://sourcify.dev/server/v2/contract/5318007/0x62e325C4aaB5f3808DCAaFb71d932f4E97455368) |
 
 Verification (checked Dec 3, 2026): all five contracts have a **full (creation + runtime) match on Sourcify**,
