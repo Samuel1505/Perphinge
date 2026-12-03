@@ -15,10 +15,6 @@ authenticated on-chain callback that liquidates it. Built for the **Every Second
 | **Contracts** | All five deployed and source-verified (Sourcify; Uniscan for the Unichain contracts) |
 | **Caveat** | The price feed and margin token are **demo components**: see [Demo components](#demo-components-read-this) |
 
-**Contents:** [Problem](#problem) · [Solution](#solution) · [The loop](#the-loop) · [How it works](#how-it-works) · [What is live](#what-is-live) ·
-[Deployment](#deployment) · [Live transaction trails](#live-transaction-trails) · [Latency](#latency-n--20) ·
-[Demo components](#demo-components-read-this) · [Repository layout](#repository-layout) · [Run it yourself](#run-it-yourself) ·
-[Configuration](#configuration-reference) · [Testing](#testing) · [Limitations](#limitations-and-honest-notes) · [Roadmap](#roadmap) · [Provenance and license](#provenance-and-license)
 
 ---
 
@@ -145,8 +141,7 @@ and reverts with `NotLiquidatable` if the funding-adjusted position is still abo
 | Unit and fuzz tests | ✅ 56 passing |
 | Price source | ⚠️ **Demo feed** (the live Pyth path is supported in code but was not exercised) |
 | Margin token | ⚠️ **Demo token** `dUSDC` |
-| Reconciliation of a missed event | ❌ Not implemented |
-| Frontend | ❌ Out of scope |
+
 
 ## Deployment
 
@@ -355,10 +350,3 @@ real end-to-end behaviour is evidenced by the live trails, not by mocks.
 - Add reconciliation so a missed origin event is detected and repaired.
 - Run the same position set against a polling keeper and report a measured comparison.
 - Extend the tracker beyond one pool and one feed.
-
-## Provenance and license
-
-PerpHinge existed before the buildathon (per the author), and git cannot show which code predates the event; see
-[BUILDATHON.md](BUILDATHON.md) for what was built during the event and the open items. Third-party dependencies and notices are in
-[NOTICE.md](NOTICE.md). **License: not yet chosen** (pending the rights holder); until a `LICENSE` file is added, no open-source
-license is granted. Omni API notes: [docs/OMNI_NOTES.md](docs/OMNI_NOTES.md). Demo walkthrough script: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
