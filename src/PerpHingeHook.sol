@@ -225,6 +225,7 @@ contract PerpHingeHook is IHooks, IPerpHinge, ReentrancyGuard, Ownable {
 
     // ============ Main Perp Functions ============
 
+    /// @notice Open a leveraged long/short using `margin` of the pool's margin token. Emits `PositionOpened`, which the RSC tracks.
     function openPosition(
         PoolKey calldata key,
         bool isLong,
@@ -280,6 +281,7 @@ contract PerpHingeHook is IHooks, IPerpHinge, ReentrancyGuard, Ownable {
         emit PositionOpened(poolId, msg.sender, isLong, notional, indexPrice, leverage);
     }
 
+    /// @notice Close the caller's position at the live price and pay out margin +/- PnL and funding.
     function closePosition(PoolKey calldata key, bytes[] calldata pythUpdateData)
         external
         payable
@@ -336,6 +338,7 @@ contract PerpHingeHook is IHooks, IPerpHinge, ReentrancyGuard, Ownable {
         emit PositionClosed(poolId, msg.sender, pnl, payout);
     }
 
+    /// @notice Permissionless liquidation of an unhealthy position at the live price (manual path).
     function liquidate(PoolKey calldata key, address trader, bytes[] calldata pythUpdateData)
         external
         payable
@@ -398,6 +401,10 @@ contract PerpHingeHook is IHooks, IPerpHinge, ReentrancyGuard, Ownable {
         emit Liquidated(poolId, trader, msg.sender, currentPrice);
     }
 
+    /// @notice Liquidate `trader` on behalf of the reactive callback contract.
+    /// @dev Only `reactiveCallback` may call. The hook stays the authority: it re-reads the live (non-stale) price and
+    /// reverts `NotLiquidatable` if the funding-adjusted position is still healthy, so a stale or false trigger
+    /// cannot liquidate a healthy position. Remaining margin goes to the insurance fund.
     function autoLiquidate(PoolId poolId, address trader) external nonReentrant {
         if (msg.sender != reactiveCallback) revert OnlyReactiveCallback();
 
@@ -456,6 +463,7 @@ contract PerpHingeHook is IHooks, IPerpHinge, ReentrancyGuard, Ownable {
         emit PoolEnabled(poolId, pythFeedId);
     }
 
+    /// @notice Set the callback contract allowed to call `autoLiquidate` (owner only).
     function setReactiveCallback(address _reactiveCallback) external onlyOwner {
         reactiveCallback = _reactiveCallback;
     }
