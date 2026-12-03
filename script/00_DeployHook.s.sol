@@ -102,7 +102,9 @@ contract DeployHook is Script {
     }
 
     function _predict(address d, bytes memory c, bytes memory a, bytes32 salt) internal pure returns (address) {
-        return address(uint160(uint256(keccak256(abi.encodePacked(bytes1(0xff), d, salt, keccak256(abi.encodePacked(c, a)))))));
+        return address(
+            uint160(uint256(keccak256(abi.encodePacked(bytes1(0xff), d, salt, keccak256(abi.encodePacked(c, a))))))
+        );
     }
 
     function _verifyFlags(address hookAddr) internal pure returns (bool) {

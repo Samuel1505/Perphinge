@@ -16,7 +16,11 @@ library PerpMath {
         uint256 positionSize, // USD notional in margin token decimals
         uint256 entryPrice, // WAD
         uint256 currentPrice // WAD
-    ) internal pure returns (int256 pnl) {
+    )
+        internal
+        pure
+        returns (int256 pnl)
+    {
         if (entryPrice == 0) return 0;
         int256 priceDelta = int256(currentPrice) - int256(entryPrice);
         pnl = (int256(positionSize) * priceDelta) / int256(entryPrice);

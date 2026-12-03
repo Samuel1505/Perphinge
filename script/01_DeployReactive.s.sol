@@ -57,7 +57,8 @@ contract DeployReactive is Script {
     }
 
     function _deployReactive(address hookAddress) internal {
-        PerpHingeReactive reactive = new PerpHingeReactive(hookAddress, vm.envOr("PYTH", DEFAULT_PYTH), ETH_USD_FEED, -8);
+        PerpHingeReactive reactive =
+            new PerpHingeReactive(hookAddress, vm.envOr("PYTH", DEFAULT_PYTH), ETH_USD_FEED, -8);
         console.log("PerpHingeReactive deployed at:", address(reactive));
         console.log("  hook (Unichain):", hookAddress);
         console.log("  price feed (Unichain):", vm.envOr("PYTH", DEFAULT_PYTH));

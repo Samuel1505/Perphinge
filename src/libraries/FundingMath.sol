@@ -19,7 +19,11 @@ library FundingMath {
     function accruedFunding(
         int256 fundingRatePerSec,
         uint256 elapsed // seconds
-    ) internal pure returns (int256) {
+    )
+        internal
+        pure
+        returns (int256)
+    {
         return fundingRatePerSec * int256(elapsed);
     }
 
@@ -29,7 +33,11 @@ library FundingMath {
         bool isLong,
         uint256 positionSize, // USD notional in margin token decimals
         int256 fundingDelta // cumulative funding delta since last settle
-    ) internal pure returns (int256 payment) {
+    )
+        internal
+        pure
+        returns (int256 payment)
+    {
         // Longs pay positive funding rate, receive negative
         // Shorts receive positive funding rate, pay negative
         int256 raw = (int256(positionSize) * fundingDelta) / int256(WAD);
